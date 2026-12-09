@@ -6,10 +6,12 @@ import org.fossify.commons.extensions.getProperPrimaryColor
 import org.fossify.commons.extensions.updateTextColors
 import org.fossify.commons.extensions.viewBinding
 import org.fossify.commons.helpers.NavigationIcon
+import org.fossify.commons.helpers.RosenwegEinstellungen
 import org.fossify.commons.helpers.isTiramisuPlus
 import org.fossify.paint.databinding.ActivitySettingsBinding
 import org.fossify.paint.extensions.config
 import java.util.Locale
+import org.fossify.paint.extensions.launchAbout
 
 class SettingsActivity : SimpleActivity() {
     private val binding by viewBinding(ActivitySettingsBinding::inflate)
@@ -22,6 +24,8 @@ class SettingsActivity : SimpleActivity() {
             setupEdgeToEdge(padBottomSystem = listOf(settingsNestedScrollview))
             setupMaterialScrollListener(binding.settingsNestedScrollview, binding.settingsAppbar)
         }
+        // Rosenweg: gemeinsamer Abschnitt (Konto und Nextcloud, Updates, Ueber) ganz oben
+        RosenwegEinstellungen.einbinden(this, binding.settingsHolder) { launchAbout() }
     }
 
     override fun onResume() {
@@ -29,12 +33,8 @@ class SettingsActivity : SimpleActivity() {
         setupTopAppBar(binding.settingsAppbar, NavigationIcon.Arrow)
 
         setupCustomizeColors()
-        binding.settingsRwUpdatesHolder.setOnClickListener {
-            ch.rosenweg4303.updater.RosenwegUpdater.jetztPruefen(this)
-        }
         setupUseEnglish()
         setupLanguage()
-        setupNextcloud()
         setupPreventPhoneFromSleeping()
         setupBrushSize()
         setupAllowZoomingCanvas()
@@ -65,19 +65,6 @@ class SettingsActivity : SimpleActivity() {
                 config.useEnglish = settingsUseEnglish.isChecked
                 System.exit(0)
             }
-        }
-    }
-
-    /** Rosenweg: Anmeldung an der Nextcloud, damit Zeichnungen dort liegen. */
-    private fun setupNextcloud() {
-        val konto = ch.rosenweg4303.cloud.KontoSpeicher(this).laden()
-        binding.settingsNextcloud.text = if (konto == null) {
-            getString(org.fossify.paint.R.string.rw_nextcloud_aus)
-        } else {
-            getString(org.fossify.paint.R.string.rw_nextcloud_an, konto.benutzer)
-        }
-        binding.settingsNextcloudHolder.setOnClickListener {
-            startActivity(android.content.Intent(this, ch.rosenweg4303.cloud.AnmeldenActivity::class.java))
         }
     }
 
