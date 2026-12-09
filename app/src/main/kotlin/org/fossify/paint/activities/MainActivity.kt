@@ -44,11 +44,9 @@ import org.fossify.commons.extensions.showErrorToast
 import org.fossify.commons.extensions.toast
 import org.fossify.commons.extensions.updateTextColors
 import org.fossify.commons.extensions.viewBinding
-import org.fossify.commons.helpers.LICENSE_GLIDE
 import org.fossify.commons.helpers.PERMISSION_WRITE_STORAGE
 import org.fossify.commons.helpers.SAVE_DISCARD_PROMPT_INTERVAL
 import org.fossify.commons.helpers.isQPlus
-import org.fossify.commons.models.FAQItem
 import org.fossify.commons.models.FileDirItem
 import org.fossify.commons.models.Release
 import org.fossify.paint.BuildConfig
@@ -56,6 +54,7 @@ import org.fossify.paint.R
 import org.fossify.paint.databinding.ActivityMainBinding
 import org.fossify.paint.dialogs.SaveImageDialog
 import org.fossify.paint.extensions.config
+import org.fossify.paint.extensions.launchAbout
 import org.fossify.paint.helpers.EyeDropper
 import org.fossify.paint.helpers.JPG
 import org.fossify.paint.helpers.PNG
@@ -280,27 +279,6 @@ class MainActivity : SimpleActivity(), CanvasListener {
     private fun launchSettings() {
         hideKeyboard()
         startActivity(Intent(applicationContext, SettingsActivity::class.java))
-    }
-
-    private fun launchAbout() {
-        val licenses = LICENSE_GLIDE
-
-        val faqItems = ArrayList<FAQItem>()
-
-        if (resources.getBoolean(R.bool.is_google_play_build)) {
-            faqItems.add(FAQItem(R.string.faq_2_title_commons, R.string.faq_2_text_commons))
-            faqItems.add(FAQItem(R.string.faq_6_title_commons, R.string.faq_6_text_commons))
-            faqItems.add(FAQItem(R.string.faq_7_title_commons, R.string.faq_7_text_commons))
-            faqItems.add(FAQItem(R.string.faq_10_title_commons, R.string.faq_10_text_commons))
-        }
-
-        startAboutActivity(
-            appNameId = R.string.app_name,
-            licenseMask = licenses,
-            versionName = BuildConfig.VERSION_NAME,
-            faqItems = faqItems,
-            showFAQBeforeMail = false
-        )
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, resultData: Intent?) {
