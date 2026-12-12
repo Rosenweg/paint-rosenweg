@@ -38,5 +38,8 @@ compose-detekt = { module = "io.nlopez.compose.rules:detekt", version.ref = "det
 #Fossify
 fossify-commons = { module = "org.fossify:commons", version.ref = "commons" }
 [plugins]
+# Nur auf den Klassenpfad (apply false): AGP 9 nutzt sonst sein eingebautes Kotlin-Gradle-Plugin,
+# das JVM-Target 25 nicht kennt. So gilt die Kotlin-Fassung oben.
+kotlinAndroid = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 android = { id = "com.android.application", version.ref = "gradlePlugins-agp" }
 detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "detekt" }
