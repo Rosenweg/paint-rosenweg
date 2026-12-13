@@ -281,8 +281,8 @@ class MainActivity : SimpleActivity(), CanvasListener {
         startActivity(Intent(applicationContext, SettingsActivity::class.java))
     }
 
-    override fun onActivityResult(requestCode: Int, resultCode: Int, resultData: Intent?) {
-        super.onActivityResult(requestCode, resultCode, resultData)
+    override fun onActivityResultReceived(requestCode: Int, resultCode: Int, resultData: Intent?) {
+        super.onActivityResultReceived(requestCode, resultCode, resultData)
         if (resultCode != RESULT_OK) return
         val uri = resultData?.data ?: return
 
@@ -316,7 +316,7 @@ class MainActivity : SimpleActivity(), CanvasListener {
             type = "image/*"
 
             try {
-                startActivityForResult(this, PICK_IMAGE_INTENT)
+                launchForResult(this, PICK_IMAGE_INTENT)
             } catch (e: ActivityNotFoundException) {
                 toast(R.string.no_app_found)
             } catch (e: Exception) {
@@ -607,7 +607,7 @@ class MainActivity : SimpleActivity(), CanvasListener {
                     addCategory(Intent.CATEGORY_OPENABLE)
 
                     try {
-                        startActivityForResult(this, SAVE_IMAGE_INTENT)
+                        launchForResult(this, SAVE_IMAGE_INTENT)
                     } catch (e: ActivityNotFoundException) {
                         toast(R.string.system_service_disabled, Toast.LENGTH_LONG)
                     } catch (e: Exception) {

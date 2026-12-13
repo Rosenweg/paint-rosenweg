@@ -449,7 +449,7 @@ class CanvasFillTest {
 
     private fun deliverResult(activity: MainActivity, requestCode: Int, data: Intent) {
         MainActivity::class.java.getDeclaredMethod(
-            "onActivityResult", Int::class.javaPrimitiveType, Int::class.javaPrimitiveType, Intent::class.java
+            "onActivityResultReceived", Int::class.javaPrimitiveType, Int::class.javaPrimitiveType, Intent::class.java
         ).apply { isAccessible = true }.invoke(activity, requestCode, Activity.RESULT_OK, data)
     }
 
