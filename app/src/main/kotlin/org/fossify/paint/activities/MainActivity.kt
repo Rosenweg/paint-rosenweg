@@ -109,7 +109,7 @@ class MainActivity : SimpleActivity(), CanvasListener {
         refreshMenuItems()
         // Rosenweg: Hinweis beim ersten Start, persoenliche Einstellungen aus der Nextcloud
         if (savedInstanceState == null) {
-            ch.rosenweg4303.cloud.Hinweis.beimErstenStart(this, "Deine Zeichnungen")
+            ch.rosenweg4303.cloud.Hinweis.beimErstenStart(this, "Ihre Zeichnungen")
             ch.rosenweg4303.cloud.Einstellungen.abgleichen(this) { recreate() }
         }
 
